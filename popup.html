@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sova</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&family=Lora:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        <div class="assistant-info">
+          <div class="assistant-avatar" id="assistantAvatar">
+          <img src="zophiel.png" alt="Assistant" id="avatarImg">
+          </div>
+          <div class="assistant-text">
+          <h1 class="assistant-name" id="assistantName">Zophiel</h1>
+          <p class="assistant-title" id="assistantTitle">Your personal angel secretary, whose every word is melodious, and who likes to speak in poetry</p>
+          </div>
+        </div>
+        
+        <!-- Change Assistant Button -->
+        <div class="assistant-selector">
+          <button class="change-btn" id="changeAssistantBtn">Change Assistant</button>
+          <div class="assistant-menu hidden" id="assistantMenu">
+            <button class="menu-item" data-assistant="zophiel">
+              <span>Zophiel</span>
+            </button>
+          <button class="menu-item" data-assistant="brenda">
+              <span>Brenda</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Date -->
+      <div class="date-display">
+        <span class="calendar-icon"></span>
+        <span class="date-text">Today: <span id="todayDate"></span></span>
+        <span class="completion-count" id="completionCount">0/0 completed</span>
+      </div>
+    </div>
+
+    <!-- Encouragement Message -->
+    <div class="encouragement-box hidden" id="encouragementBox">
+  <img class="encouragement-avatar" id="encouragementAvatar" src="zophiel.png" alt="Assistant Avatar">
+  
+  <div class="message-content"> 
+    <p class="name" id="encouragementName">Zophiel :</p>
+    <p class="message" id="encouragementMessage">Your melodious dedication...</p>
+  </div>
+</div>
+
+    <!-- Today's Task Input -->
+    <div class="task-input-section">
+      <h2 class="section-title">Today's Tasks</h2>
+      <div class="task-input-group">
+        <input 
+          type="text" 
+          id="taskInput" 
+          placeholder="Add a task for today..." 
+          class="task-input"
+        >
+        <button class="add-btn" id="addTaskBtn">
+          <span>+</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Today's Tasks List -->
+    <div class="tasks-container" id="tasksContainer">
+      <div class="empty-state" id="emptyState">
+        <p class="empty-text">No tasks for today yet!</p>
+        <p class="empty-subtext">Add your first task above✨</p>
+      </div>
+      <div class="tasks-list" id="tasksList"></div>
+    </div>
+
+    <!-- Tomorrow Tasks Toggle -->
+    <div class="tomorrow-toggle-section">
+      <button class="tomorrow-toggle-btn" id="tomorrowToggleBtn">
+        <span class="arrow-icon" id="arrowIcon">▶</span>
+        <span>Plan Tomorrow's Tasks (<span id="tomorrowCount">0</span>)</span>
+      </button>
+    </div>
+
+    <!-- Tomorrow Tasks Section -->
+    <div class="tomorrow-section hidden" id="tomorrowSection">
+  <div class="tomorrow-content">
+    <h2 class="section-title">Tomorrow (<span id="tomorrowDate"></span>)</h2>
+    
+    <div class="task-input-group">
+      <input 
+        type="text" 
+        id="tomorrowTaskInput" 
+        placeholder="Add a task for tomorrow..." 
+        class="task-input"
+      >
+      <button class="add-btn accent" id="addTomorrowTaskBtn"> 
+        <span>+</span>
+      </button>
+    </div>
+    
+    <div class="tomorrow-tasks" id="tomorrowTasks">
+      <div class="tomorrow-empty" id="tomorrowEmpty">
+        <p>No tasks planned for tomorrow</p>
+      </div>
+      <div class="tomorrow-tasks-list" id="tomorrowTasksList"></div>
+        </div>
+    
+      </div> 
+    </div>
+
+    <!-- Get Encouragement Button -->
+    <div class="encouragement-btn-section" id="encouragementBtnSection">
+      <button class="encouragement-btn" id="getEncouragementBtn">
+        ✨ Sent today tasks progress!
+      </button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

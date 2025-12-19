@@ -1,0 +1,635 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 450px;
+  height: 600px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow: hidden;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* Zophiel Theme */
+.theme-zophiel {
+  background: linear-gradient(to bottom right, #eff6ff, #e0f2fe, #ccfbf1);
+}
+
+.theme-zophiel .accent {
+  background-color: #a6dde7;
+}
+
+.theme-zophiel .accent:hover {
+  background-color: #a6dde7;
+}
+
+.theme-zophiel .assistant-name {
+  color: #0e7490;
+}
+
+.theme-zophiel .task-input {
+  border-color: #cecdc6;
+}
+
+.theme-zophiel .task-item {
+  border-color: #cecdc6;
+  /* ลบ background-image และ opacity ออก */
+  background: white; 
+}
+
+/* Brenda Theme */
+.theme-brenda {
+  background: linear-gradient(to bottom right, #fdf2f8, #fce7f3, #fef3c7);
+}
+
+.theme-brenda .accent {
+  background-color: #e96aa9;
+}
+
+.theme-brenda .accent:hover {
+  background-color: #fca0c6;
+}
+
+.theme-brenda .assistant-name {
+  color: #e075a2;
+}
+
+.theme-brenda .task-input {
+  border-color: #eccedf;
+}
+
+.theme-brenda .task-item {
+  border-color: #eccedf;
+  /* ลบ background-image และ opacity ออก */
+  background: white; 
+}
+
+.header {
+  padding: 20px;
+  /* 1. เปลี่ยนพื้นหลังเป็น Linear Gradient */
+  /* จากด้านบนสุด (white) ไล่ลงมา 80% เป็นสีขาวทึบ 
+     และ 100% เป็นสีขาวที่โปร่งใสสมบูรณ์ */
+  background: linear-gradient(to bottom, 
+                              rgba(255, 255, 255, 1) 80%, 
+                              rgba(255, 255, 255, 0) 100%);
+  
+  /* ลบ box-shadow ที่เคยใส่ไป เพราะเราต้องการ fade ด้วย gradient แทน */
+  box-shadow: none; 
+  
+  backdrop-filter: none; /* ลบ backdrop-filter */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.assistant-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.assistant-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.assistant-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.assistant-text {
+  flex: 1;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.assistant-name {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.assistant-title {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.3;
+  word-wrap: break-word;
+}
+
+/* Assistant Selector */
+.assistant-selector {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.change-btn {
+  padding: 6px 12px;
+  background: white;
+  border: 2px solid #d1d5db;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1.3;
+  text-align: center;
+  min-width: 70px;
+}
+
+.change-btn:hover {
+  border-color: #9ca3af;
+}
+
+.assistant-menu {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  width: 180px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border: 2px solid #e5e7eb;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.assistant-menu.hidden {
+  display: none;
+}
+
+.menu-item {
+  width: 100%;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: white;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-weight: 500;
+}
+
+.menu-item:hover {
+  background: #f3f4f6;
+}
+
+.menu-item.active {
+  background: #e0f2fe;
+}
+
+/* Date Display */
+.date-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.calendar-icon {
+  font-size: 16px;
+}
+
+.date-text {
+  font-weight: 600;
+  color: #374151;
+}
+
+.completion-count {
+  margin-left: auto;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* Encouragement Box */
+.encouragement-box {
+  padding: 16px;
+  margin: 20px;
+  border-radius: 12px;
+  background: white; 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  /* **สำคัญ:** ใช้ display: flex เพื่อให้รูปภาพและข้อความอยู่บรรทัดเดียวกัน */
+  display: flex;
+  align-items: flex-start; /* จัดให้อวตารและข้อความอยู่ด้านบนสุด */
+  gap: 12px;
+  opacity: 1; 
+  transition: opacity 0.3s;
+  color: #333; 
+}
+
+.encouragement-box .message-content {
+  flex: 1; /* ให้ส่วนข้อความขยายไปเต็มพื้นที่ที่เหลือ */
+}
+
+.encouragement-box .encouragement-avatar { 
+  width: 40px; /* **กำหนดขนาดรูปภาพให้เล็ก** */
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover; /* **สำคัญ:** จัดให้รูปภาพเต็มพื้นที่โดยไม่ผิดเพี้ยน */
+  flex-shrink: 0; /* ป้องกันไม่ให้รูปภาพถูกบีบ */
+}
+
+.encouragement-box.hidden {
+  display: none;
+}
+
+.encouragement-box .name {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.encouragement-box .message {
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+.theme-zophiel {
+  /* ลบ linear-gradient ออก */
+  background: white; 
+  /* กำหนดภาพพื้นหลังของแอป */
+  background-image: url('zophiel-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* (ทางเลือก) ให้ภาพพื้นหลังนิ่ง */
+}
+
+
+/* Brenda Theme */
+.theme-brenda {
+  /* ลบ linear-gradient ออก */
+  background: white;
+  /* กำหนดภาพพื้นหลังของแอป */
+  background-image: url('brenda-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* (ทางเลือก) ให้ภาพพื้นหลังนิ่ง */
+}
+
+.encouragement-content {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.encouragement-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.encouragement-text {
+  flex: 1;
+}
+
+.encouragement-name {
+  font-size: 15px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.encouragement-message {
+  color: white;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Task Input Section */
+.task-input-section {
+  padding: 20px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 12px;
+}
+
+.task-input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.task-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+  background: white;
+}
+
+.task-input:focus {
+  box-shadow: 0 0 0 3px rgba(165, 158, 163, 0.1);
+}
+
+.add-btn {
+  /* เพิ่มคลาส accent ให้กับปุ่ม .add-btn ใน popup.html (แนะนำ) หรือกำหนดสีตรงนี้ */
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* เพิ่มคำสั่งเพื่อให้ปุ่มบวกมีสีตามธีม */
+  background-color: var(--accent-color, #474747); /* ใช้ default color หากไม่มีธีม */
+}
+
+/* Tasks Container */
+.tasks-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px 20px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: #9ca3af;
+}
+
+.empty-text {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.empty-subtext {
+  font-size: 13px;
+}
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  background: white; /* เปลี่ยนเป็นสีขาวทึบ */
+  backdrop-filter: none;
+  padding: 16px;
+  border-radius: 8px;
+  border: 2px solid;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s;
+  position: relative;
+  opacity: 1; /* ตรวจสอบให้แน่ใจว่ามันไม่จาง */
+}
+
+.task-item.completed {
+  opacity: 0.6; /* เก็บไว้สำหรับรายการที่ทำเสร็จแล้ว */
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+  opacity: 1; /* กำหนดให้เนื้อหาไม่จาง */
+}
+
+.task-checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #d1d5db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.task-checkbox:hover {
+  border-color: #9ca3af;
+}
+
+.task-checkbox.checked {
+  border: none;
+  color: white;
+}
+
+.task-text-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f2937;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.task-text.completed {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 20px;
+  padding: 4px;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  color: #ef4444;
+}
+
+/* Tomorrow Section */
+.tomorrow-toggle-section {
+  padding: 0 20px 16px;
+}
+
+.tomorrow-toggle-btn {
+  width: 100%;
+  padding: 12px;
+  /* เปลี่ยนพื้นหลังให้เป็นสีขาวทึบ */
+  background: white; 
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tomorrow-toggle-btn:hover {
+  background: white;
+}
+
+.arrow-icon {
+  transition: transform 0.2s;
+  font-size: 12px;
+}
+
+.arrow-icon.rotated {
+  transform: rotate(90deg);
+}
+
+.tomorrow-section {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.5);
+  border-top: 2px solid #e5e7eb;
+}
+
+.tomorrow-section.hidden {
+  display: none;
+}
+
+.tomorrow-content {
+  padding-top: 4px;
+}
+
+.tomorrow-tasks {
+  margin-top: 16px;
+}
+
+.tomorrow-empty {
+  text-align: center;
+  padding: 24px;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.tomorrow-tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tomorrow-task-item {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tomorrow-task-text {
+  color: #374151;
+  font-size: 14px;
+  flex: 1;
+  word-wrap: break-word;
+}
+
+/* Encouragement Button */
+.encouragement-btn-section {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.encouragement-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.theme-zophiel .encouragement-btn {
+  background-color: #608186; /* Teal Accent Color for Zophiel */
+}
+
+.theme-zophiel .encouragement-box {
+  border: 2px solid #d8e0e0; /* เพิ่มขอบสี Teal ให้เข้ากับ Zophiel */
+}
+
+.theme-brenda .encouragement-btn {
+  background-color: #d87aa9; /* Pink Accent Color for Brenda */
+}
+
+.theme-brenda .encouragement-box {
+  border: 2px solid #d6d1d3; /* เพิ่มขอบสีม่วงให้เข้ากับ Brenda */
+}
+
+.encouragement-btn:disabled {
+  background: #d1d5db !important;
+  color: #6b7280;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.encouragement-btn-section.hidden {
+  display: none;
+}
